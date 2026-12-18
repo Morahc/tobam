@@ -16,8 +16,10 @@ type ThemeContextType = {
 const getInitialTheme = (): Theme => {
   if (typeof window === "undefined") return "light";
 
-  const localTheme = window.localStorage.getItem("theme") as Theme | null;
-  if (localTheme) return localTheme;
+  try {
+    const localTheme = window.localStorage.getItem("theme");
+    if (localTheme === "light" || localTheme === "dark") return localTheme;
+  } catch {}
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
@@ -25,7 +27,7 @@ const getInitialTheme = (): Theme => {
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 export default function ThemeContextProvider({ children }: ThemeContextProviderProps) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme());
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
     if (theme === "dark") {
@@ -34,7 +36,9 @@ export default function ThemeContextProvider({ children }: ThemeContextProviderP
       document.documentElement.classList.remove("dark");
     }
 
-    window.localStorage.setItem("theme", theme);
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {}
   }, [theme]);
 
   return (

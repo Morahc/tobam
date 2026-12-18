@@ -1,23 +1,26 @@
+export type ChecklistItem = {
+  id: string;
+  description: string;
+  done: boolean;
+};
+
 export type Task = {
   id: string;
   name: string;
   description: string;
-  progress: number;
+  /** Calendar date, YYYY-MM-DD */
   dueDate: string;
-  assignTo?: User[];
-  taskItems: TaskItem[]
-  comments: number;
-  attachments: number;
-}
+  checklist: ChecklistItem[];
+  /** ISO timestamp */
+  createdAt: string;
+};
 
-type User = {
-  id: string;
-  name: string;
-  image: string
-}
+export type TaskDraft = Pick<Task, "name" | "description" | "dueDate" | "checklist">;
 
-type TaskItem = {
-  id: string
-  description: string;
-  completed: boolean;
-}
+export type Column = "todo" | "inProgress" | "completed";
+
+export type DueState = "overdue" | "dueSoon" | "none";
+
+export type DueFilter = "all" | "overdue" | "dueSoon";
+
+export type SortOrder = "dueDate" | "name" | "newest";
