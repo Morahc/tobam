@@ -19,7 +19,7 @@ export default function ThemeToggle() {
   }
 
   return (
-    <div className="bg-[#1C1D220A] w-full rounded-full flex items-center [&_button]:flex-1 p-1">
+    <div className="bg-[#1C1D220A] dark:bg-white/5 w-full rounded-full flex items-center p-0.5 [&_button]:flex-1 [&_button]:h-7 [&_button]:gap-1.5 [&_button]:px-2 [&_button]:text-xs">
       <Button
         variant={"ghost"}
         className={cn(
@@ -28,7 +28,7 @@ export default function ThemeToggle() {
         )}
         onClick={() => setTheme("light")}
       >
-        <Sun /> Light
+        <Sun className="size-3.5" /> Light
       </Button>
       <Button
         variant={"ghost"}
@@ -38,7 +38,7 @@ export default function ThemeToggle() {
         )}
         onClick={() => setTheme("dark")}
       >
-        <Moon /> Dark
+        <Moon className="size-3.5" /> Dark
       </Button>
     </div>
   );

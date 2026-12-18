@@ -44,19 +44,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar {...props}>
       <div className="flex flex-col h-full w-full py-4 bg-sidebar">
-        <SidebarHeader className="flex gap-x-4 items-center dark:text-white">
+        <SidebarHeader className="flex gap-x-3 items-center px-5 dark:text-white">
           <div>
             <Logo className="size-4.5 text-primary dark:text-white" aria-label="Tobam" role="img" />
           </div>
-          <h1 className="text-3xl font-bold text-primary dark:text-white">Tasks</h1>
+          <h1 className="text-2xl font-bold text-primary dark:text-white">Tasks</h1>
         </SidebarHeader>
-        <SidebarContent className="gap-0 px-4 pt-5">
+        <SidebarContent className="gap-0 px-3 pt-4">
           <nav aria-label="Columns">
             <SidebarMenu className="gap-1">
               {entries.map((entry) => (
                 <SidebarMenuItem key={entry.id}>
                   <SidebarMenuButton
-                    className="h-10 gap-3 rounded-lg px-3 text-[15px] font-semibold whitespace-nowrap text-foreground/65 hover:bg-secondary hover:text-foreground data-[active=true]:bg-primary data-[active=true]:font-semibold data-[active=true]:text-white dark:text-white/60 dark:hover:text-white dark:data-[active=true]:bg-white dark:data-[active=true]:text-primary"
+                    className="h-9 gap-2.5 rounded-lg px-2 text-sm font-semibold whitespace-nowrap text-foreground/65 hover:bg-secondary hover:text-foreground data-[active=true]:bg-primary data-[active=true]:font-semibold data-[active=true]:text-white dark:text-white/60 dark:hover:text-white dark:data-[active=true]:bg-white dark:data-[active=true]:text-primary"
                     isActive={focus === entry.id}
                     aria-current={focus === entry.id ? "page" : undefined}
                     onClick={() => show(entry.id)}
@@ -64,7 +64,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     <ColumnGlyph view={entry.id} />
                     <span>{entry.title}</span>
                     {entry.count !== undefined && (
-                      <span className="ml-auto text-sm tabular-nums opacity-60">{entry.count}</span>
+                      <span className="ml-auto text-xs tabular-nums opacity-60">{entry.count}</span>
                     )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -72,7 +72,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarMenu>
           </nav>
         </SidebarContent>
-        <SidebarFooter className="mt-auto">
+        <SidebarFooter className="mt-auto px-5">
           <ThemeToggle />
         </SidebarFooter>
       </div>
