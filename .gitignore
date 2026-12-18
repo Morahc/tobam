@@ -10,6 +10,11 @@
 !.yarn/releases
 !.yarn/versions
 
+# bun is the package manager; keep other lockfiles out so Vercel doesn't switch to them
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
 # testing
 /coverage
 

@@ -1,6 +1,5 @@
 "use client";
 
-import SpinningCube from "@/components/cube";
 import { BoardView } from "@/components/icons/board-view";
 import TaskList from "@/components/task-list";
 import { Button } from "@/components/ui/button";

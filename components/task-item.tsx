@@ -7,9 +7,6 @@ import { Task } from "@/types";
 import { useState } from "react";
 import { useTasks } from "@/context/tasks-context";
 import moment from "moment";
-import { Canvas } from "@react-three/fiber";
-import SpinningCube from "./cube";
-import Cube from "./cube";
 
 type TaskItemProps = Task;
 
@@ -44,24 +41,8 @@ export default function TaskItem(props: TaskItemProps) {
   }
 
   return (
-    <div className="relative p-5 border-2 border-[#1C1D220F] dark:bg-[#292B31] rounded-[12px] z-0">
-      <div className="absolute inset-0 -z-10">
-        <Canvas>
-          <ambientLight intensity={Math.PI / 2} />
-          <spotLight
-            position={[10, 10, 10]}
-            angle={0.35}
-            penumbra={1}
-            decay={0}
-            intensity={Math.PI}
-          />
-          <pointLight position={[-10, -10, -10]} decay={0} intensity={Math.PI} />
-          <Cube position={[-1.2, 1, 1]} />
-          <Cube position={[1.2, -1, 1]} />
-        </Canvas>
-      </div>
-
-      <div className=" flex flex-col gap-5 z-20">
+    <div className="p-5 border-2 border-[#1C1D220F] dark:bg-[#292B31] rounded-[12px]">
+      <div className="flex flex-col gap-5">
         <div className="flex items-center justify-between">
           <div>
             <h5 className="font-bold">{props.name}</h5>
