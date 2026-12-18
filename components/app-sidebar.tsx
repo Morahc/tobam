@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Plus } from "lucide-react";
 
 import {
   Sidebar,
@@ -14,19 +13,17 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { Button } from "./ui/button";
-import { Logo } from "./icons/logo";
-import ThemeToggle from "./theme-toggle";
 import { useBoardView } from "@/context/board-view-context";
-import { useTaskEditor } from "@/context/task-editor-context";
 import { useTasks } from "@/context/tasks-context";
 import { COLUMNS, groupByColumn } from "@/lib/tasks";
 import { Column } from "@/types";
+import { ColumnGlyph } from "./column-glyph";
+import { Logo } from "./icons/logo";
+import ThemeToggle from "./theme-toggle";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { tasks } = useTasks();
   const { focus, setFocus } = useBoardView();
-  const { openNewTask } = useTaskEditor();
   const { setOpenMobile } = useSidebar();
 
   const byColumn = groupByColumn(tasks ?? []);
@@ -44,53 +41,40 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     setOpenMobile(false);
   }
 
-  function addTask() {
-    setOpenMobile(false);
-    openNewTask();
-  }
-
   return (
     <Sidebar {...props}>
-      {/* One row wrapper, because the mobile sidebar stacks its direct children vertically */}
-      <div className="flex h-full w-full flex-row">
-        <div className="flex flex-col items-center shrink-0 py-6 w-16 md:w-22.5 text-white bg-primary [&_svg]:size-5.5">
-          <Logo />
-        </div>
-        <div className="flex flex-col py-8 grow min-w-0 bg-sidebar">
-          <SidebarHeader className="flex items-center justify-between px-5 md:px-7 dark:text-white">
-            <h1 className="text-3xl font-bold text-primary dark:text-white">Tasks</h1>
-            <Button
-              size={"icon"}
-              className="rounded-full size-7 bg-secondary dark:bg-secondary text-primary dark:text-white"
-              onClick={addTask}
-              aria-label="Add new task"
-            >
-              <Plus />
-            </Button>
-          </SidebarHeader>
-          <SidebarContent className="gap-0 px-5 md:px-7 pt-4">
-            <nav aria-label="Columns" className="border-l px-4 md:px-6">
-              <SidebarMenu>
-                {entries.map((entry) => (
-                  <SidebarMenuItem key={entry.id}>
-                    <SidebarMenuButton
-                      className="w-fit whitespace-nowrap rounded-full data-[active=true]:bg-secondary dark:text-muted dark:data-[active=true]:text-white"
-                      isActive={focus === entry.id}
-                      aria-current={focus === entry.id ? "page" : undefined}
-                      onClick={() => show(entry.id)}
-                    >
-                      {entry.title}
-                      {entry.count !== undefined && ` (${entry.count})`}
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </nav>
-          </SidebarContent>
-          <SidebarFooter className="mt-auto">
-            <ThemeToggle />
-          </SidebarFooter>
-        </div>
+      <div className="flex flex-col h-full w-full py-4 bg-sidebar">
+        <SidebarHeader className="flex gap-x-4 items-center dark:text-white">
+          <div>
+            <Logo className="size-4.5 text-primary dark:text-white" aria-label="Tobam" role="img" />
+          </div>
+          <h1 className="text-3xl font-bold text-primary dark:text-white">Tasks</h1>
+        </SidebarHeader>
+        <SidebarContent className="gap-0 px-4 pt-5">
+          <nav aria-label="Columns">
+            <SidebarMenu className="gap-1">
+              {entries.map((entry) => (
+                <SidebarMenuItem key={entry.id}>
+                  <SidebarMenuButton
+                    className="h-10 gap-3 rounded-lg px-3 text-[15px] font-semibold whitespace-nowrap text-foreground/65 hover:bg-secondary hover:text-foreground data-[active=true]:bg-primary data-[active=true]:font-semibold data-[active=true]:text-white dark:text-white/60 dark:hover:text-white dark:data-[active=true]:bg-white dark:data-[active=true]:text-primary"
+                    isActive={focus === entry.id}
+                    aria-current={focus === entry.id ? "page" : undefined}
+                    onClick={() => show(entry.id)}
+                  >
+                    <ColumnGlyph view={entry.id} />
+                    <span>{entry.title}</span>
+                    {entry.count !== undefined && (
+                      <span className="ml-auto text-sm tabular-nums opacity-60">{entry.count}</span>
+                    )}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </nav>
+        </SidebarContent>
+        <SidebarFooter className="mt-auto">
+          <ThemeToggle />
+        </SidebarFooter>
       </div>
       <SidebarRail />
     </Sidebar>

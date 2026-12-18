@@ -9,11 +9,11 @@ export const Logo: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   >
     <path
       d="M24 8.88887L14 4V5.46663L22.5 9.62219L14 13.7777V26L24 21.1111V8.88887Z"
-      fill="white"
+      fill="currentColor"
     />
     <path
       d="M0 17.1111L10 22V20.5334L1.49996 16.3778L10 12.2222V-7.62939e-06L0 4.88887V17.1111Z"
-      fill="white"
+      fill="currentColor"
     />
   </svg>
 );

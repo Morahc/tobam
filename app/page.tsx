@@ -57,17 +57,9 @@ export default function Home() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-3 justify-between items-center border-b-2 border-secondary py-3">
-        <div className="flex gap-3.5 items-center">
-          <div className="flex items-center gap-2 font-semibold">
-            <BoardView />
-            Board View
-          </div>
-          <Button variant={"link"} size={"link"} className="text-muted" onClick={openNewTask}>
-            <div className="bg-secondary text-primary dark:text-white flex items-center justify-center rounded-full size-6.5">
-              <Plus />
-            </div>
-            Add new
-          </Button>
+        <div className="flex items-center gap-2 font-semibold">
+          <BoardView />
+          Board View
         </div>
 
         <div className="flex gap-x-4 items-center">
@@ -123,6 +115,11 @@ export default function Home() {
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Button onClick={openNewTask}>
+            <Plus />
+            Add new
+          </Button>
         </div>
       </div>
 

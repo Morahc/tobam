@@ -26,10 +26,15 @@ export function columnOf(task: Task): Column {
   return "inProgress";
 }
 
+/** Whole days from today to the due date; negative once it has passed. */
+export function daysUntilDue(task: Task, today: string) {
+  return moment(task.dueDate).diff(moment(today), "days");
+}
+
 export function dueStateOf(task: Task, today: string): DueState {
   if (columnOf(task) === "completed") return "none";
 
-  const daysLeft = moment(task.dueDate).diff(moment(today), "days");
+  const daysLeft = daysUntilDue(task, today);
 
   if (daysLeft < 0) return "overdue";
   if (daysLeft <= DUE_SOON_DAYS) return "dueSoon";

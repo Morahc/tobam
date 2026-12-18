@@ -1,9 +1,9 @@
 "use client";
 
-import { Calendar, Search } from "lucide-react";
-import moment from "moment";
 import { useBoardView } from "@/context/board-view-context";
 import { useTasks } from "@/context/tasks-context";
+import { Search } from "lucide-react";
+import moment from "moment";
 import { Input } from "./ui/input";
 import { SidebarTrigger } from "./ui/sidebar";
 
@@ -31,8 +31,7 @@ export default function Header() {
         </div>
         {today && (
           <div className="flex items-center gap-2 [&_svg]:size-5.5">
-            <Calendar />
-            <span className="font-semibold text-muted whitespace-nowrap">
+            <span className="text-sm font-semibold text-muted whitespace-nowrap">
               {moment(today).format("D MMM YYYY")}
             </span>
           </div>
